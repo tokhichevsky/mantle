@@ -1,0 +1,7 @@
+.notFound {
+    height: 100%
+}
+
+.icon {
+    color: var(--vkui--color_icon_negative);
+}

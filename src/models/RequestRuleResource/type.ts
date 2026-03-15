@@ -1,0 +1,17 @@
+export enum RuleResourceType {
+	MAIN_FRAME = 'main_frame',
+	SUB_FRAME = 'sub_frame',
+	STYLESHEET = 'stylesheet',
+	SCRIPT = 'script',
+	IMAGE = 'image',
+	FONT = 'font',
+	OBJECT = 'object',
+	XMLHTTPREQUEST = 'xmlhttprequest',
+	PING = 'ping',
+	CSP_REPORT = 'csp_report',
+	MEDIA = 'media',
+	WEBSOCKET = 'websocket',
+	WEBTRANSPORT = 'webtransport',
+	WEBBUNDLE = 'webbundle',
+	OTHER = 'other',
+}

@@ -1,0 +1,19 @@
+.root {
+	padding: var(--vkui--size_form_item_padding_vertical--regular) var(--vkui--size_base_padding_horizontal--regular);
+}
+
+.top {
+	padding: 0;
+}
+
+.addButton {
+	margin-left: 8px;
+}
+
+.error {
+	margin-top: 8px;
+}
+
+.headers {
+	margin-top: 12px;
+}

@@ -1,0 +1,59 @@
+.root {
+	position: relative;
+	font-size: 16px;
+	line-height: 20px;
+}
+
+.root.alignCenter .input {
+	text-align: center;
+}
+
+.root.alignRight .input {
+	text-align: end;
+}
+
+.input,
+.output {
+	position: absolute;
+	box-sizing: border-box;
+	inline-size: 100%;
+	block-size: var(--vkui--size_field_height--regular);
+	padding-block: 0;
+	padding-inline: 12px;
+	border-radius: inherit;
+}
+
+.input {
+	color: transparent;
+	z-index: calc(var(--vkui_internal--z_index_form_field_element) + 1);
+	caret-color: #000;
+}
+
+.output {
+	font-family: var(--vkui--font_text--font_family--regular);
+	font-size: var(--vkui--font_text--font_size--regular);
+	font-weight: var(--vkui--font_text--font_weight--regular);
+	margin: 0;
+	color: var(--vkui--color_text_primary);
+	z-index: calc(var(--vkui_internal--z_index_form_field_element));
+	line-height: var(--vkui--size_field_height--regular);
+	overflow: hidden;
+}
+
+.root.hasBefore .input {
+	padding-inline-start: 0;
+}
+
+.root.hasAfter .input {
+	padding-inline-end: 0;
+}
+
+.input::placeholder {
+	color: var(--vkui--color_text_secondary);
+	/* Для Firefox */
+	opacity: 1;
+}
+
+.input:disabled::placeholder {
+	color: var(--vkui--color_text_secondary);
+}

@@ -1,0 +1,22 @@
+.keyword {
+	color: #0033b3;
+}
+
+.string {
+	color: #067d17;
+}
+
+.number {
+	color: #1750eb;
+}
+
+.punctuation {
+	color: #7f8c8d;
+}
+
+.bracket {
+}
+
+.property {
+	color: #871094;
+}

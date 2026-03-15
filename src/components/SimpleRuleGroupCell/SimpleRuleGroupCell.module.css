@@ -1,0 +1,30 @@
+.root {
+    display: flex;
+    align-items: center;
+}
+
+.toggler {
+    margin-right: 12px;
+}
+
+.titleContainer {
+    display: flex;
+    flex-direction: column;
+}
+
+.title {
+    vertical-align: middle;
+}
+
+.description {
+    margin-top: 6px;
+    color: var(--vkui--color_text_secondary);
+}
+
+.id {
+    color: var(--vkui--color_text_tertiary);
+}
+
+.actions {
+    margin-left: auto;
+}

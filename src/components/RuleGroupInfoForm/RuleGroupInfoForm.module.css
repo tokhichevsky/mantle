@@ -1,0 +1,7 @@
+.root {
+    background: var(--vkui--color_background_content);
+}
+
+.rootInvalid {
+    outline: 2px solid var(--vkui--color_stroke_negative);
+}

@@ -1,0 +1,34 @@
+.codeInput,
+.codeOutput {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	padding: 10px;
+	font-family: "Courier New", monospace;
+	font-size: 14px;
+	line-height: 1.5;
+	white-space: pre;
+	tab-size: 2;
+	overflow: auto;
+	box-sizing: border-box;
+}
+
+.codeInput {
+	z-index: 1;
+	color: transparent;
+	background: transparent;
+	caret-color: black;
+	border: none;
+	outline: none;
+	resize: none;
+	overscroll-behavior: none;
+}
+
+.codeOutput {
+	z-index: 0;
+	pointer-events: none;
+	overflow: hidden;
+}

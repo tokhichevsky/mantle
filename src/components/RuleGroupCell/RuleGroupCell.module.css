@@ -1,0 +1,29 @@
+.root {
+	display: flex;
+	align-items: center;
+	padding: var(--vkui_internal--Group_card_mode_padding_size)
+		calc(var(--vkui--size_base_padding_horizontal--regular) + var(--vkui_internal--Group_card_mode_padding_size));
+	background-color: var(--vkui--color_background_content);
+}
+
+.titleContainer {
+	display: flex;
+	flex-direction: column;
+}
+
+.title {
+	vertical-align: middle;
+}
+
+.description {
+	margin-top: 6px;
+	color: var(--vkui--color_text_secondary);
+}
+
+.id {
+	color: var(--vkui--color_text_tertiary);
+}
+
+.actions {
+	margin-left: auto;
+}

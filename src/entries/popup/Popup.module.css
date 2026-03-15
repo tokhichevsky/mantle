@@ -1,0 +1,24 @@
+.root {
+
+}
+
+.header {
+    display: flex;
+    align-items: center;
+}
+
+.headerLogo {
+    margin-right: 8px;
+}
+
+.headerActions {
+    margin-left: auto;
+}
+
+.rules {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    max-height: 300px;
+    overflow-y: auto;
+}

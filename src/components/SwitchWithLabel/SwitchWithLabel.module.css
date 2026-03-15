@@ -1,0 +1,6 @@
+.root {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    color: var(--vkui--color_text_primary)
+}

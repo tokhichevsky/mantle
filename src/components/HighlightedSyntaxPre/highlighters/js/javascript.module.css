@@ -1,0 +1,29 @@
+.newline {
+	display: inline;
+}
+
+.keyword {
+	color: #0033b3;
+	font-weight: bold;
+}
+
+.string {
+	color: #067d17;
+}
+
+.comment {
+	color: #8c8c8c;
+}
+
+.number {
+	color: #1750eb;
+}
+
+.function {
+	color: #00627a;
+	font-style: italic;
+}
+
+.functionCall {
+	color: #914c07;
+}

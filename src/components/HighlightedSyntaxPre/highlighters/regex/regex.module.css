@@ -1,0 +1,46 @@
+/* для ^ $ \b \B */
+.anchor {
+	background-color: #efc9ff;
+}
+
+/* для [abc] . */
+.class {
+	background-color: #dc78194d;
+}
+.classBoundary {
+	background-color: #dc781980;
+}
+
+/* для * + ? {n,m} */
+.quantifier {
+	background-color: #b2ceff;
+}
+
+/* для (?:...) */
+.group {
+	background-color: #d0e5b2;
+}
+
+/* для \d \w \s */
+.character {
+	background-color: #b2ceff;
+}
+
+/* для \b \B */
+.boundary {
+	background-color: #efc9ff;
+}
+
+/* для | */
+.operator {
+	background-color: #b2ceff;
+}
+
+.escape {
+	background-color: #00000017;
+}
+
+.invalid {
+	background-color: #ec1a30;
+	color: white;
+}

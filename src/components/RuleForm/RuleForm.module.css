@@ -1,0 +1,19 @@
+.root {
+	background: var(--vkui--color_background_content);
+}
+
+.rootInvalid {
+	outline: 2px solid var(--vkui--color_stroke_negative);
+}
+
+.fieldHint {
+	padding: 12px;
+	box-sizing: border-box;
+	margin-top: 12px;
+	font-family: var(--vkui--font_family_base);
+	font-size: 13px;
+}
+
+.fieldHint ul {
+	padding-inline-start: 20px;
+}

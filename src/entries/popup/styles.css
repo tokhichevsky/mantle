@@ -1,0 +1,6 @@
+body {
+    margin: 0;
+    padding: 6px;
+    width: 400px;
+    background-color: var(--vkui--color_background);
+}

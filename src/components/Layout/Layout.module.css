@@ -1,0 +1,45 @@
+.root {
+	background-color: var(--vkui--color_background);
+	height: 100%;
+	display: flex;
+	flex-direction: column;
+}
+
+.content {
+	max-width: 1200px;
+	width: 100%;
+	margin: 0 auto;
+	flex: 1;
+	padding: 16px;
+	box-sizing: border-box;
+}
+
+.header :global(.vkuiPanelHeader__in) {
+	padding-left: 16px;
+	padding-right: 16px;
+}
+
+.headerLogo {
+	cursor: pointer;
+}
+
+.headerContent {
+	display: flex;
+	align-items: center;
+}
+
+.headerTitle {
+	display: block;
+	padding-left: 8px;
+}
+
+.headerContentActions {
+	margin: auto;
+}
+
+@media (max-width: 767.9px) {
+	.content {
+		padding-left: 0;
+		padding-right: 0;
+	}
+}
