@@ -1,21 +1,23 @@
 import { Icon20AddCircleOutline } from '@vkontakte/icons';
 import { ButtonGroup } from '@vkontakte/vkui';
 import { type ChangeEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router';
-import { Layout } from '../../components/Layout';
-import { RuleForm } from '../../components/RuleForm';
-import { RuleGroupInfoForm } from '../../components/RuleGroupInfoForm';
-import { SwitchWithLabel } from '../../components/SwitchWithLabel';
-import { usePromiseAction } from '../../lib/usePromiseAction';
-import type { ExtendedRequestRule } from '../../models/RequestRule';
-import { RuleActionType } from '../../models/RequestRuleAction';
-import { RuleFilterType } from '../../models/RequestRuleCondition';
-import type { RequestRuleGroup } from '../../models/RequestRuleGroup';
-import { ruleService } from '../../services/RuleService';
-import { useRulesStore } from '../../store/rules';
-import { getRuleGroupByID } from '../../store/rules/selectors';
+import { Layout } from '@components/Layout';
+import { RuleForm } from '@components/RuleForm';
+import { DEFAULT_URL_FILTER } from '@components/RuleForm/constant';
+import { RuleGroupInfoForm } from '@components/RuleGroupInfoForm';
+import { SwitchWithLabel } from '@components/SwitchWithLabel';
+import { usePromiseAction } from '@lib/usePromiseAction';
+import type { ExtendedRequestRule } from '@models/RequestRule';
+import { RuleActionType } from '@models/RequestRuleAction';
+import { RuleFilterType } from '@models/RequestRuleCondition';
+import type { RequestRuleGroup } from '@models/RequestRuleGroup';
+import { ruleService } from '@services/RuleService';
+import { useRulesStore } from '@store/rules';
+import { getRuleGroupByID } from '@store/rules/selectors';
 import { snackbarActions } from '../../store/snackbar';
-import { Button } from '../../uikit/Button';
+import { Button } from '@uikit/Button';
 import s from './RuleGroupPage.module.css';
 
 const getDefaultRule = (): ExtendedRequestRule => ({
@@ -27,7 +29,7 @@ const getDefaultRule = (): ExtendedRequestRule => ({
 	},
 	condition: {
 		filterType: RuleFilterType.URL,
-		urlFilter: 'https://vk.com',
+		urlFilter: DEFAULT_URL_FILTER,
 	},
 	id: Date.now(),
 	enabled: false,
@@ -54,6 +56,7 @@ export const RuleGroupPage = () => {
 		setValue((prevState) => ({ ...prevState, ...data }));
 	}, []);
 	const [newRuleIds, setNewRuleIds] = useState<number[]>([]);
+	const { t } = useTranslation();
 
 	const isRulesValid = useMemo(() => {
 		return Object.values(ruleValidityMap).every(Boolean);
@@ -135,7 +138,7 @@ export const RuleGroupPage = () => {
 		}
 
 		await ruleService.updateRuleGroup(value.id, value);
-		snackbarActions.openSuccess('Группа правил сохранена');
+		snackbarActions.openSuccess(t('ruleGroupPage.saveAlert.successMessage'));
 	});
 
 	const ruleAddHandler = useCallback(() => {
@@ -172,7 +175,7 @@ export const RuleGroupPage = () => {
 			afterActions={
 				<ButtonGroup>
 					<Button size="m" rounded onClick={ruleAddHandler} before={<Icon20AddCircleOutline />}>
-						Добавить правило
+						{t('ruleGroupPage.addBtn')}
 					</Button>
 					<Button
 						size="m"
@@ -181,11 +184,11 @@ export const RuleGroupPage = () => {
 						loading={savePromiseAction.isFetching}
 						disabled={!isValid}
 					>
-						Сохранить
+						{t('ruleGroupPage.saveBtn')}
 					</Button>
 					<SwitchWithLabel
-						labelOn="Правило включено"
-						labelOff="Правило выключено"
+						labelOn={t('ruleGroupPage.enableSwitch.on')}
+						labelOff={t('ruleGroupPage.enableSwitch.off')}
 						checked={value.enabled}
 						onChange={ruleGroupEnableHandler}
 					/>

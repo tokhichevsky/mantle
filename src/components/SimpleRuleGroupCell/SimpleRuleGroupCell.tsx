@@ -1,9 +1,9 @@
-import { ButtonGroup, Caption, classNames, Paragraph } from "@vkontakte/vkui";
-import { type ChangeEvent, useCallback } from "react";
-import type { RequestRuleGroup } from "../../models/RequestRuleGroup";
-import { ruleService } from "../../services/RuleService";
-import { SwitchWithLabel } from "../SwitchWithLabel";
-import s from "./SimpleRuleGroupCell.module.css";
+import { ButtonGroup, Caption, classNames, Paragraph } from '@vkontakte/vkui';
+import { type ChangeEvent, useCallback } from 'react';
+import type { RequestRuleGroup } from '@models/RequestRuleGroup';
+import { ruleService } from '@services/RuleService';
+import { SwitchWithLabel } from '../SwitchWithLabel';
+import s from './SimpleRuleGroupCell.module.css';
 
 export type SimpleRuleGroupCellProps = {
 	className?: string;
@@ -31,16 +31,10 @@ export const SimpleRuleGroupCell = (props: SimpleRuleGroupCellProps) => {
 				<Paragraph weight="1" className={s.title}>
 					{data.name}
 				</Paragraph>
-				{data.description && (
-					<Caption className={s.description}>{data.description}</Caption>
-				)}
+				{data.description && <Caption className={s.description}>{data.description}</Caption>}
 			</div>
 			<ButtonGroup className={s.actions}>
-				<SwitchWithLabel
-					size="s"
-					checked={data.enabled}
-					onChange={enabledRuleListChangeHandler}
-				/>
+				<SwitchWithLabel size="s" checked={data.enabled} onChange={enabledRuleListChangeHandler} />
 			</ButtonGroup>
 		</div>
 	);

@@ -1,44 +1,31 @@
 import { Icon20Chain, Icon20TextAccentMarkOutline } from '@vkontakte/icons';
 import { Link } from '@vkontakte/vkui';
-import { RuleFilterType } from '../models/RequestRuleCondition';
+import { Trans } from 'react-i18next';
+import { RuleFilterType } from '@models/RequestRuleCondition';
 
 export const RULE_FILTER_TYPE_OPTIONS = [
 	{
-		label: 'URL',
+		label: <Trans i18nKey="filterType.url.label" />,
 		value: RuleFilterType.URL,
 		before: <Icon20Chain />,
-		hint: (
-			<>
-				Поддерживаемые конструкции:
-				<br />
-				<ul>
-					<li>'*': Подстановочный знак: соответствует любому количеству символов.</li>
-					<li>
-						'|': Левый/правый якорь: при использовании в любом из концов шаблона указывает начало/конец URL
-						соответственно.
-					</li>
-					<li>
-						'||': Якорь доменного имени: при использовании в начале шаблона указывает начало (под)домена URL-адреса.
-					</li>
-					<li>
-						'^': Символ-разделитель: соответствует всему, кроме буквы, цифры или одного из следующих символов: _ - . %.
-						Также может соответствовать концу URL-адреса.
-					</li>
-				</ul>
-			</>
-		),
+		hint: <Trans i18nKey="filterType.url.hint" components={{ newline: <br />, list: <ul />, listItem: <li /> }} />,
 	},
 	{
-		label: 'Регулярное выражение',
+		label: <Trans i18nKey="filterType.regex.label" />,
 		value: RuleFilterType.REGEX,
 		before: <Icon20TextAccentMarkOutline />,
 		hint: (
-			<>
-				Подробнее:{' '}
-				<Link href="https://developer.mozilla.org/ru/docs/Web/JavaScript/Guide/Regular_expressions">
-					Regular expressions - JavaScript | MDN - Mozilla
-				</Link>
-			</>
+			<Trans
+				i18nKey="filterType.regex.hint"
+				components={{
+					url: (
+						<Link
+							href="https://developer.mozilla.org/ru/docs/Web/JavaScript/Guide/Regular_expressions"
+							target="_blank"
+						/>
+					),
+				}}
+			/>
 		),
 	},
 ];

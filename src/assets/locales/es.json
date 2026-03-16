@@ -1,0 +1,218 @@
+{
+	"fetchType": {
+		"response": "Respuesta",
+		"request": "Solicitud"
+	},
+	"fieldError": {
+		"required": "Campo obligatorio",
+		"atLeastOneHeader": "Agrega al menos un encabezado",
+		"headersMustBeUnique": "Los encabezados deben ser únicos",
+		"invalidURL": "URL inválida",
+		"invalidJSON": "JSON inválido",
+		"invalidValue": "Valor inválido"
+	},
+	"injectingScript": {
+		"mode": {
+			"script": {
+				"label": "Script",
+				"description": "Script en línea"
+			},
+			"url": {
+				"label": "URL",
+				"description": "URL del script"
+			}
+		},
+		"order": {
+			"async": {
+				"label": "Orden de carga (async)",
+				"description": "El que cargue primero se ejecutará primero"
+			},
+			"defer": {
+				"label": "Orden en el documento (defer)",
+				"description": "Según su posición en el documento. Se ejecuta justo antes de DOMContentLoaded"
+			},
+			"sync": {
+				"label": "Sincrónico",
+				"description": "Bloquea la carga de HTML hasta que se ejecute"
+			}
+		}
+	},
+	"modifyHeader": {
+		"operation": {
+			"append": {
+				"label": "Agregar",
+				"description": "Agrega una nueva entrada para el encabezado especificado"
+			},
+			"set": {
+				"label": "Establecer",
+				"description": "Establece un nuevo valor para el encabezado especificado, eliminando todos los encabezados existentes con el mismo nombre"
+			},
+			"remove": {
+				"label": "Eliminar",
+				"description": "Elimina todas las entradas del encabezado especificado"
+			}
+		}
+	},
+	"modify": {
+		"transformType": {
+			"json": {
+				"label": "Cuerpo (JSON)"
+			},
+			"applyJS": {
+				"label": "Aplicar JS"
+			}
+		}
+	},
+	"actionType": {
+		"redirect": {
+			"label": "Redirección",
+			"description": "Redirigir la solicitud de red"
+		},
+		"modify": {
+			"label": "Reemplazar",
+			"description": "Reemplazar solicitud/respuesta"
+		},
+		"modifyHeaders": {
+			"label": "Modificar encabezados",
+			"description": "Modificar encabezados de solicitud/respuesta"
+		},
+		"injectScript": {
+			"label": "Inyectar script",
+			"description": "Inyectar un script en la página"
+		},
+		"block": {
+			"label": "Bloquear",
+			"description": "Bloquear la solicitud de red"
+		},
+		"upgradeScheme": {
+			"label": "Actualizar esquema",
+			"description": "Actualizar el esquema de la URL a HTTPS si la solicitud es HTTP o FTP"
+		},
+		"allow": {
+			"label": "No interceptar",
+			"description": "Permitir la solicitud de red. La solicitud no será interceptada si existe una regla de permiso coincidente"
+		},
+		"allowAllRequests": {
+			"label": "No interceptar en la jerarquía",
+			"description": "Permitir todas las solicitudes en la jerarquía del frame, incluida la propia solicitud del frame"
+		}
+	},
+	"filterType": {
+		"url": {
+			"label": "URL",
+			"hint": "Construcciones compatibles: <newline /><list><listItem>'*': Comodín — coincide con cualquier número de caracteres.</listItem><listItem>'|': Ancla izquierda/derecha — cuando se usa al inicio o final del patrón indica el comienzo/fin de la URL.</listItem><listItem>'||': Ancla de dominio — cuando se usa al inicio indica el comienzo del (sub)dominio de la URL.</listItem><listItem>'^': Separador — coincide con cualquier carácter excepto letra, número o uno de los siguientes: _ - . %. También puede coincidir con el final de la URL.</listItem></list>"
+		},
+		"regex": {
+			"label": "Expresión regular",
+			"hint": "Más información: <url>Regular expressions - JavaScript | MDN - Mozilla</url>"
+		}
+	},
+	"headerForm": {
+		"addHeaderBtn": "Agregar encabezado",
+		"fetchTypeLabel": "Tipo"
+	},
+	"injectScriptForm": {
+		"urlLabel": "URL",
+		"modeLabel": "Modo",
+		"orderLabel": "Orden"
+	},
+	"modifyForm": {
+		"statusLabel": "Estado",
+		"methodLabel": "Método",
+		"transformTypeLabel": "Transformación",
+		"fetchTypeLabel": "Tipo"
+	},
+	"modifyHeaderForm": {
+		"headerLabel": "Encabezado",
+		"valueLabel": "Valor",
+		"operationLabel": "Operación"
+	},
+	"ruleForm": {
+		"header": {
+			"removeBtnTooltip": "Eliminar",
+			"duplicateBtnTooltip": "Duplicar",
+			"title": "Regla"
+		},
+		"regexSubstitution": {
+			"label": "URL de redirección con grupos regex",
+			"hint": "Los números escapados (\\1 a \\9) pueden usarse para insertar los grupos capturados correspondientes. <newline /> \\0 se refiere a todo el texto coincidente."
+		},
+		"redirectUrl": {
+			"label": "URL de redirección"
+		},
+		"regex": {
+			"label": "Expresión regular"
+		},
+		"url": {
+			"label": "URL"
+		},
+		"filterType": {
+			"label": "Tipo de condición"
+		},
+		"actionType": {
+			"label": "Tipo"
+		},
+		"removeAlert": {
+			"title": "Confirmar eliminación",
+			"description": "¿Eliminar esta regla?",
+			"confirmBtn": "Eliminar",
+			"successMessage": "Regla eliminada correctamente"
+		}
+	},
+	"ruleGroupCell": {
+		"removeBtnTooltip": "Eliminar",
+		"editBtnTooltip": "Editar",
+		"exportBtnTooltip": "Exportar",
+		"removeAlert": {
+			"title": "Confirmar eliminación",
+			"description": "¿Eliminar el grupo de reglas \"{{groupName}}\"?",
+			"confirmBtn": "Eliminar",
+			"successMessage": "Grupo \"${groupName}\" eliminado correctamente"
+		}
+	},
+	"ruleGroupInfoForm": {
+		"title": "Descripción del grupo de reglas",
+		"name": {
+			"label": "Nombre"
+		},
+		"description": {
+			"label": "Descripción"
+		}
+	},
+	"error404Page": {
+		"title": "Página no encontrada",
+		"text": "Página no encontrada",
+		"backBtn": "Volver al inicio"
+	},
+	"optionsPage": {
+		"title": "Configuración",
+		"notFound": "No se encontraron reglas",
+		"createBtn": "Crear",
+		"exportBtn": "Exportar",
+		"importBtn": "Importar",
+		"enableSwitch": {
+			"on": "Extensión activada",
+			"off": "Extensión desactivada"
+		}
+	},
+	"ruleGroupPage": {
+		"enableSwitch": {
+			"on": "Regla activada",
+			"off": "Regla desactivada"
+		},
+		"saveBtn": "Guardar",
+		"addBtn": "Agregar regla",
+		"saveAlert": {
+			"successMessage": "Grupo de reglas guardado"
+		}
+	},
+	"importExportSnackbar": {
+		"successMessage": "Se cargaron {{count}} grupos de reglas",
+		"invalidFileMessage": "¡Error al importar! Formato de archivo inválido",
+		"errorMessage": "¡Error al importar! Ocurrió un error"
+	},
+	"alert": {
+		"confirmBtn": "Confirmar",
+		"cancelBtn": "Cancelar"
+	}
+}

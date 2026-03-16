@@ -1,9 +1,9 @@
-import { appStorage } from '../../lib/AppStorage/AppStorage';
-import { browserAPI } from '../../lib/BrowserAPI/BrowserAPI';
-import { RuntimeMessageActionName, RuntimeMessageGuard } from '../../models/RuntimeMessage';
-import { appService } from '../../services/AppService';
-import { customRuleMatcher } from '../../services/CustomRuleMatcher';
-import { ruleMatcher } from '../../services/RuleMatcher';
+import { appStorage } from '@lib/AppStorage/AppStorage';
+import { browserAPI } from '@lib/BrowserAPI/BrowserAPI';
+import { RuntimeMessageActionName, RuntimeMessageGuard } from '@models/RuntimeMessage';
+import { appService } from '@services/AppService';
+import { customRuleMatcher } from '@services/CustomRuleMatcher';
+import { ruleMatcher } from '@services/RuleMatcher';
 
 class BackgroundScript {
 	private isEnabled: boolean = false;
@@ -73,7 +73,7 @@ class BackgroundScript {
 
 		// Обновляем контекстное меню
 		browserAPI.contextMenus.update('ENABLER_BTN', {
-			title: this.isEnabled ? 'Выключить расширение' : 'Включить расширение',
+			title: this.isEnabled ? 'Disable extension' : 'Enable extension',
 		});
 
 		await ruleMatcher.refreshRules();

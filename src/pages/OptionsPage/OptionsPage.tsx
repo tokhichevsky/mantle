@@ -6,23 +6,25 @@ import {
 } from '@vkontakte/icons';
 import { ButtonGroup, Placeholder } from '@vkontakte/vkui';
 import { type ChangeEvent, useCallback } from 'react';
-import { Layout } from '../../components/Layout';
-import { RuleGroupCell } from '../../components/RuleGroupCell';
-import { SwitchWithLabel } from '../../components/SwitchWithLabel';
-import { SCREEN_PATH } from '../../constant/screenPath';
-import { router } from '../../entries/options/router';
-import { useExportImportRuleGroups } from '../../lib/useExportImportRuleGroups';
-import { appService } from '../../services/AppService';
-import { ruleService } from '../../services/RuleService';
+import { Layout } from '@components/Layout';
+import { RuleGroupCell } from '@components/RuleGroupCell';
+import { SwitchWithLabel } from '@components/SwitchWithLabel';
+import { SCREEN_PATH } from '@constant/screenPath';
+import { router } from '@/entries/options/router';
+import { useExportImportRuleGroups } from '@lib/useExportImportRuleGroups';
+import { appService } from '@services/AppService';
+import { ruleService } from '@services/RuleService';
+import { useTranslation } from 'react-i18next';
 import { appSelectors, useAppStore } from '../../store/app';
 import { rulesSelectors, useRulesStore } from '../../store/rules';
-import { Button } from '../../uikit/Button';
+import { Button } from '@uikit/Button';
 import s from './OptionsPage.module.css';
 
 export const OptionsPage = () => {
 	const rules = useRulesStore(rulesSelectors.getAllRuleGroups);
 	const isEnabled = useAppStore(appSelectors.getIsEnabled);
 	const { exportAllRuleGroups, importRuleGroups } = useExportImportRuleGroups();
+	const { t } = useTranslation();
 
 	const goToCreateRules = useCallback(async () => {
 		const ruleList = await ruleService.createNewRuleGroup();
@@ -36,11 +38,11 @@ export const OptionsPage = () => {
 
 	return (
 		<Layout
-			title="Настройки"
+			title={t('optionsPage.title')}
 			afterActions={
 				<SwitchWithLabel
-					labelOn="Расширение включено"
-					labelOff="Расширение выключено"
+					labelOn={t('optionsPage.enableSwitch.on')}
+					labelOff={t('optionsPage.enableSwitch.off')}
 					checked={isEnabled}
 					onChange={toggleAppEnabled}
 				/>
@@ -48,20 +50,20 @@ export const OptionsPage = () => {
 			contentActions={
 				<ButtonGroup>
 					<Button mode="outline" rounded size="m" before={<Icon20UploadOutline />} onClick={importRuleGroups}>
-						Импортировать
+						{t('optionsPage.importBtn')}
 					</Button>
 					<Button mode="outline" rounded size="m" before={<Icon20DownloadOutline />} onClick={exportAllRuleGroups}>
-						Экспортировать
+						{t('optionsPage.exportBtn')}
 					</Button>
 					<Button rounded size="m" before={<Icon20AddCircleOutline />} onClick={goToCreateRules}>
-						Создать
+						{t('optionsPage.createBtn')}
 					</Button>
 				</ButtonGroup>
 			}
 		>
 			{rules.length === 0 && (
 				<Placeholder className={s.notFound} icon={<Icon56BlockOutline />}>
-					Правила не найдены
+					{t('optionsPage.notFound')}
 				</Placeholder>
 			)}
 			<div className={s.groups}>

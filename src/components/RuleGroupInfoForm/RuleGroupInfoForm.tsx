@@ -1,7 +1,9 @@
+import { FIELD_ERROR } from '@constant/fieldError';
 import { classNames, FormItem, Group, Header, Input } from '@vkontakte/vkui';
 import { type ChangeEvent, useCallback, useEffect, useMemo, useState } from 'react';
-import { useRefCallback } from '../../lib/useRefCallback';
-import type { RequestRuleGroup } from '../../models/RequestRuleGroup';
+import { useRefCallback } from '@lib/useRefCallback';
+import type { RequestRuleGroup } from '@models/RequestRuleGroup';
+import { useTranslation } from 'react-i18next';
 import s from './RuleGroupInfoForm.module.css';
 
 type FormValue = Pick<RequestRuleGroup, 'name' | 'description'>;
@@ -16,6 +18,7 @@ export const RuleGroupInfoForm = (props: RuleFormProps) => {
 	const { data: externalValue, onChange: _onChange, onValidityChange: _onValidityChange } = props;
 	const onChange = useRefCallback(_onChange);
 	const onValidityChange = useRefCallback(_onValidityChange);
+	const { t } = useTranslation();
 
 	const [value, setValue] = useState<FormValue>({
 		name: externalValue.name,
@@ -35,7 +38,7 @@ export const RuleGroupInfoForm = (props: RuleFormProps) => {
 
 	const nameError = useMemo(() => {
 		if (!value.name) {
-			return 'Обязательное поле';
+			return FIELD_ERROR.REQUIRED;
 		}
 	}, [value.name]);
 
@@ -50,13 +53,17 @@ export const RuleGroupInfoForm = (props: RuleFormProps) => {
 	}, [isValid, onValidityChange]);
 
 	return (
-		<Group className={classNames(s.root, { [s.rootInvalid]: !isValid })} separator="hide" header={<Header>Описание группы правил</Header>}>
+		<Group
+			className={classNames(s.root, { [s.rootInvalid]: !isValid })}
+			separator="hide"
+			header={<Header>{t('ruleGroupInfoForm.title')}</Header>}
+		>
 			<div>
-				<FormItem top="Название" status={nameError ? 'error' : 'default'} bottom={nameError}>
+				<FormItem top={t('ruleGroupInfoForm.name.label')} status={nameError ? 'error' : 'default'} bottom={nameError}>
 					<Input value={value.name} onChange={nameChangeHandler} />
 				</FormItem>
 
-				<FormItem top="Описание">
+				<FormItem top={t('ruleGroupInfoForm.description.label')}>
 					<Input value={value.description} onChange={descriptionChangeHandler} />
 				</FormItem>
 			</div>

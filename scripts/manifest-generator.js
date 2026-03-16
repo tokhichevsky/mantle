@@ -7,7 +7,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const baseManifest = {
 	name: 'Mantle',
 	version: '2.1.0',
-	description: 'Advanced URL redirector extension',
+	description: 'Advanced URL redirection extension',
 	permissions: ['storage', 'contextMenus', 'scripting', 'tabs'],
 	icons: {
 		16: 'icons/icon-16.png',

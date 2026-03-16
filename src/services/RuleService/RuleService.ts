@@ -1,10 +1,11 @@
-import { browserAPI } from '../../lib/BrowserAPI/BrowserAPI';
-import { ruleStorage } from '../../lib/RuleStorage';
-import type { ExtendedRequestRule } from '../../models/RequestRule';
-import { RuleActionType } from '../../models/RequestRuleAction';
-import { RuleFilterType } from '../../models/RequestRuleCondition';
-import type { RequestRuleGroup } from '../../models/RequestRuleGroup';
-import { RuntimeMessageActionName, RuntimeMessageTypeName } from '../../models/RuntimeMessage';
+import { DEFAULT_URL_FILTER } from '@components/RuleForm/constant';
+import { browserAPI } from '@lib/BrowserAPI/BrowserAPI';
+import { ruleStorage } from '@lib/RuleStorage';
+import type { ExtendedRequestRule } from '@models/RequestRule';
+import { RuleActionType } from '@models/RequestRuleAction';
+import { RuleFilterType } from '@models/RequestRuleCondition';
+import type { RequestRuleGroup } from '@models/RequestRuleGroup';
+import { RuntimeMessageActionName, RuntimeMessageTypeName } from '@models/RuntimeMessage';
 import { ruleMigrationService } from '../RuleMigrationService';
 
 class RuleService {
@@ -30,7 +31,7 @@ class RuleService {
 	async createNewRuleGroup(): Promise<RequestRuleGroup> {
 		const newRuleGroup: RequestRuleGroup = {
 			id: Date.now().toString(32),
-			name: 'Новый список правил',
+			name: 'New rule group',
 			description: '',
 			rules: [],
 			enabled: false,
@@ -62,7 +63,7 @@ class RuleService {
 			},
 			condition: {
 				filterType: RuleFilterType.URL,
-				urlFilter: 'https://vk.com',
+				urlFilter: DEFAULT_URL_FILTER,
 			},
 			id: Date.now(),
 			enabled: false,

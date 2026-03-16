@@ -9,6 +9,22 @@ export default defineConfig({
 		port: 5173,
 		open: '/src/entries/options/index.html', // Автоматически открываем options
 	},
+	resolve: {
+		alias: {
+			'@': resolve(__dirname, './src'),
+			'@components': resolve(__dirname, './src/components'),
+			'@lib': resolve(__dirname, './src/lib'),
+			'@models': resolve(__dirname, './src/models'),
+			'@assets': resolve(__dirname, './src/assets'),
+			'@constant': resolve(__dirname, './src/constant'),
+			'@initializers': resolve(__dirname, './src/initializers'),
+			'@pages': resolve(__dirname, './src/pages'),
+			'@services': resolve(__dirname, './src/services'),
+			'@store': resolve(__dirname, './src/store'),
+			'@styles': resolve(__dirname, './src/styles'),
+			'@uikit': resolve(__dirname, './src/uikit'),
+		},
+	},
 	build: {
 		rollupOptions: {
 			input: {

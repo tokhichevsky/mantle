@@ -1,17 +1,19 @@
+import { FIELD_ERROR } from '@constant/fieldError';
 import { classNames, FormItem, FormLayoutGroup, FormStatus, Input, Spacing } from '@vkontakte/vkui';
 import { type ChangeEvent, type ReactNode, useCallback, useEffect, useMemo, useState } from 'react';
-import { FETCH_TYPE_OPTIONS } from '../../constant/fetchType';
-import { MODIFY_METHOD_OPTIONS } from '../../constant/modifyMethod';
+import { FETCH_TYPE_OPTIONS } from '@constant/fetchType';
+import { MODIFY_METHOD_OPTIONS } from '@constant/modifyMethod';
 import {
 	DEFAULT_MODIFY_JSON_VALUE,
 	DEFAULT_MODIFY_REQUEST_FETCH_APPLY_JAVASCRIPT_VALUE,
 	DEFAULT_MODIFY_RESPONSE_FETCH_APPLY_JAVASCRIPT_VALUE,
 	MODIFY_TRANSFORM_TYPE_OPTIONS,
-} from '../../constant/modifyTransform';
-import { useRefCallback } from '../../lib/useRefCallback';
-import { FetchType } from '../../models/FetchType';
-import { type ModifyFetchInfo, ModifyTransformType } from '../../models/ModifyFetch';
-import { Select } from '../../uikit/Select/Select';
+} from '@constant/modifyTransform';
+import { useRefCallback } from '@lib/useRefCallback';
+import { FetchType } from '@models/FetchType';
+import { type ModifyFetchInfo, ModifyTransformType } from '@models/ModifyFetch';
+import { Select } from '@uikit/Select';
+import { useTranslation } from 'react-i18next';
 import { CodeEditor } from '../CodeEditor';
 import s from './ModifyFetchForm.module.css';
 
@@ -39,6 +41,7 @@ export const ModifyFetchForm = (props: ModifyFetchFormProps) => {
 	const [value, setValue] = useState(_value);
 	const onChange = useRefCallback(_onChange);
 	const onError = useRefCallback(_onError);
+	const { t } = useTranslation();
 
 	const transformTypeChangeHandler = useCallback((_: ChangeEvent<HTMLSelectElement>, value: unknown) => {
 		setValue((prevState) => ({
@@ -87,20 +90,20 @@ export const ModifyFetchForm = (props: ModifyFetchFormProps) => {
 
 	const statusError = useMemo(() => {
 		if (!/^\d{3}$/g.test(value.status.toString())) {
-			return 'Неправильное значение';
+			return FIELD_ERROR.INVALID_VALUE;
 		}
 	}, [value.status]);
 
 	const modifyError = useMemo(() => {
 		if (!value.value) {
-			return 'Обязательно для заполнения';
+			return FIELD_ERROR.REQUIRED;
 		}
 
 		if (value.transformType === ModifyTransformType.JSON) {
 			try {
 				JSON.parse(value.value);
 			} catch {
-				return 'Неправильный JSON';
+				return FIELD_ERROR.INVALID_JSON;
 			}
 		}
 	}, [value.transformType, value.value]);
@@ -118,10 +121,10 @@ export const ModifyFetchForm = (props: ModifyFetchFormProps) => {
 	return (
 		<div className={classNames(className, s.root)}>
 			<FormLayoutGroup mode="horizontal" className={s.top}>
-				<FormItem top="Тип" noPadding>
+				<FormItem top={t('modifyForm.fetchTypeLabel')} noPadding>
 					<Select options={FETCH_TYPE_OPTIONS} value={value.fetchType} onChange={fetchTypeChangeHandler} />
 				</FormItem>
-				<FormItem top="Способ" noPadding>
+				<FormItem top={t('modifyForm.transformTypeLabel')} noPadding>
 					<Select
 						options={MODIFY_TRANSFORM_TYPE_OPTIONS}
 						value={value.transformType}
@@ -129,12 +132,17 @@ export const ModifyFetchForm = (props: ModifyFetchFormProps) => {
 					/>
 				</FormItem>
 				{value.transformType === ModifyTransformType.JSON && (
-					<FormItem top="Метод" noPadding>
+					<FormItem top={t('modifyForm.methodLabel')} noPadding>
 						<Select options={MODIFY_METHOD_OPTIONS} value={value.method} onChange={methodChangeHandler} />
 					</FormItem>
 				)}
 				{value.transformType === ModifyTransformType.JSON && (
-					<FormItem top="Статус" status={statusError ? 'error' : 'default'} bottom={statusError} noPadding>
+					<FormItem
+						top={t('modifyForm.statusLabel')}
+						status={statusError ? 'error' : 'default'}
+						bottom={statusError}
+						noPadding
+					>
 						<Input value={value.status} type="number" onChange={statusChangeHandler} />
 					</FormItem>
 				)}

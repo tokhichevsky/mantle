@@ -1,0 +1,218 @@
+{
+	"fetchType": {
+		"response": "Response",
+		"request": "Request"
+	},
+	"fieldError": {
+		"required": "Required field",
+		"atLeastOneHeader": "Add at least one header",
+		"headersMustBeUnique": "Headers must be unique",
+		"invalidURL": "Invalid URL",
+		"invalidJSON": "Invalid JSON",
+		"invalidValue": "Invalid value"
+	},
+	"injectingScript": {
+		"mode": {
+			"script": {
+				"label": "Script",
+				"description": "Inline script"
+			},
+			"url": {
+				"label": "URL",
+				"description": "Script URL"
+			}
+		},
+		"order": {
+			"async": {
+				"label": "Load order (async)",
+				"description": "Whichever loads first executes first"
+			},
+			"defer": {
+				"label": "Document order (defer)",
+				"description": "Based on their order in the document. Executes right before DOMContentLoaded"
+			},
+			"sync": {
+				"label": "Synchronous",
+				"description": "Blocks HTML loading until execution"
+			}
+		}
+	},
+	"modifyHeader": {
+		"operation": {
+			"append": {
+				"label": "Append",
+				"description": "Adds a new entry for the specified header"
+			},
+			"set": {
+				"label": "Set",
+				"description": "Sets a new value for the specified header, removing all existing headers with the same name"
+			},
+			"remove": {
+				"label": "Remove",
+				"description": "Removes all entries for the specified header"
+			}
+		}
+	},
+	"modify": {
+		"transformType": {
+			"json": {
+				"label": "Body (JSON)"
+			},
+			"applyJS": {
+				"label": "Apply JS"
+			}
+		}
+	},
+	"actionType": {
+		"redirect": {
+			"label": "Redirect",
+			"description": "Redirect the network request"
+		},
+		"modify": {
+			"label": "Override",
+			"description": "Override request/response"
+		},
+		"modifyHeaders": {
+			"label": "Modify headers",
+			"description": "Modify request/response headers"
+		},
+		"injectScript": {
+			"label": "Inject script",
+			"description": "Inject a script into the page"
+		},
+		"block": {
+			"label": "Block",
+			"description": "Block the network request"
+		},
+		"upgradeScheme": {
+			"label": "Upgrade scheme",
+			"description": "Upgrade the network request URL scheme to HTTPS if the request is HTTP or FTP"
+		},
+		"allow": {
+			"label": "Do not intercept",
+			"description": "Allow the network request. The request will not be intercepted if a matching allow rule exists"
+		},
+		"allowAllRequests": {
+			"label": "Do not intercept in hierarchy",
+			"description": "Allow all requests in the frame hierarchy, including the frame request itself"
+		}
+	},
+	"filterType": {
+		"url": {
+			"label": "URL",
+			"hint": "Supported constructs: <newline /><list><listItem>'*': Wildcard — matches any number of characters.</listItem><listItem>'|': Left/right anchor — when used at either end of the pattern, indicates the beginning/end of the URL respectively.</listItem><listItem>'||': Domain name anchor — when used at the beginning of the pattern, indicates the beginning of the URL (sub)domain.</listItem><listItem>'^': Separator character — matches any character except a letter, digit, or one of the following: _ - . %. It can also match the end of the URL.</listItem></list>"
+		},
+		"regex": {
+			"label": "Regular expression",
+			"hint": "Learn more: <url>Regular expressions - JavaScript | MDN - Mozilla</url>"
+		}
+	},
+	"headerForm": {
+		"addHeaderBtn": "Add header",
+		"fetchTypeLabel": "Type"
+	},
+	"injectScriptForm": {
+		"urlLabel": "URL",
+		"modeLabel": "Mode",
+		"orderLabel": "Order"
+	},
+	"modifyForm": {
+		"statusLabel": "Status",
+		"methodLabel": "Method",
+		"transformTypeLabel": "Transformation",
+		"fetchTypeLabel": "Type"
+	},
+	"modifyHeaderForm": {
+		"headerLabel": "Header",
+		"valueLabel": "Value",
+		"operationLabel": "Operation"
+	},
+	"ruleForm": {
+		"header": {
+			"removeBtnTooltip": "Remove",
+			"duplicateBtnTooltip": "Duplicate",
+			"title": "Rule"
+		},
+		"regexSubstitution": {
+			"label": "Redirect URL with regex groups",
+			"hint": "Escaped numbers (\\1 to \\9) can be used to insert corresponding capture groups. <newline /> \\0 refers to the entire matched text."
+		},
+		"redirectUrl": {
+			"label": "Redirect URL"
+		},
+		"regex": {
+			"label": "Regular expression"
+		},
+		"url": {
+			"label": "URL"
+		},
+		"filterType": {
+			"label": "Condition type"
+		},
+		"actionType": {
+			"label": "Type"
+		},
+		"removeAlert": {
+			"title": "Confirm deletion",
+			"description": "Delete this rule?",
+			"confirmBtn": "Delete",
+			"successMessage": "Rule successfully deleted"
+		}
+	},
+	"ruleGroupCell": {
+		"removeBtnTooltip": "Remove",
+		"editBtnTooltip": "Edit",
+		"exportBtnTooltip": "Export",
+		"removeAlert": {
+			"title": "Confirm deletion",
+			"description": "Delete rule group \"{{groupName}}\"?",
+			"confirmBtn": "Delete",
+			"successMessage": "Group \"${groupName}\" successfully deleted"
+		}
+	},
+	"ruleGroupInfoForm": {
+		"title": "Rule group description",
+		"name": {
+			"label": "Name"
+		},
+		"description": {
+			"label": "Description"
+		}
+	},
+	"error404Page": {
+		"title": "Page not found",
+		"text": "Page not found",
+		"backBtn": "Back to home"
+	},
+	"optionsPage": {
+		"title": "Settings",
+		"notFound": "No rules found",
+		"createBtn": "Create",
+		"exportBtn": "Export",
+		"importBtn": "Import",
+		"enableSwitch": {
+			"on": "Extension enabled",
+			"off": "Extension disabled"
+		}
+	},
+	"ruleGroupPage": {
+		"enableSwitch": {
+			"on": "Rule enabled",
+			"off": "Rule disabled"
+		},
+		"saveBtn": "Save",
+		"addBtn": "Add rule",
+		"saveAlert": {
+			"successMessage": "Rule group saved"
+		}
+	},
+	"importExportSnackbar": {
+		"successMessage": "Loaded {{count}} rule groups",
+		"invalidFileMessage": "Import failed! Invalid file format",
+		"errorMessage": "Import failed! An error occurred"
+	},
+	"alert": {
+		"confirmBtn": "Confirm",
+		"cancelBtn": "Cancel"
+	}
+}

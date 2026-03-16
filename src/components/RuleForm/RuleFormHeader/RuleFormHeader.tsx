@@ -1,17 +1,18 @@
+import { FETCH_TYPE_OPTIONS } from '@constant/fetchType';
+import { INJECTING_SCRIPT_MODE_OPTIONS } from '@constant/injectingScriptMode';
+import { MODIFY_TRANSFORM_TYPE_OPTIONS } from '@constant/modifyTransform';
 import { Icon16Cancel, Icon16CopyOutline } from '@vkontakte/icons';
 import { classNames, Headline, Tappable } from '@vkontakte/vkui';
 import { type ChangeEvent, useCallback, useMemo } from 'react';
-import { FETCH_TYPE_OPTIONS } from '../../../constant/fetchType';
-import { INJECTING_SCRIPT_MODE_OPTIONS } from '../../../constant/injectingScriptMode';
-import { MODIFY_TRANSFORM_TYPE_OPTIONS } from '../../../constant/modifyTransform';
-import { RULE_ACTION_TYPE_OPTIONS } from '../../../constant/ruleActionType';
-import { RULE_FILTER_TYPE_OPTIONS } from '../../../constant/ruleFilterType';
-import { useRefCallback } from '../../../lib/useRefCallback';
-import { FetchType } from '../../../models/FetchType';
-import type { ExtendedRequestRule } from '../../../models/RequestRule';
-import { RuleActionType } from '../../../models/RequestRuleAction';
-import { RuleFilterType } from '../../../models/RequestRuleCondition';
-import { Button } from '../../../uikit/Button';
+import { useTranslation } from 'react-i18next';
+import { RULE_ACTION_TYPE_OPTIONS } from '@constant/ruleActionType';
+import { RULE_FILTER_TYPE_OPTIONS } from '@constant/ruleFilterType';
+import { useRefCallback } from '@lib/useRefCallback';
+import { FetchType } from '@models/FetchType';
+import type { ExtendedRequestRule } from '@models/RequestRule';
+import { RuleActionType } from '@models/RequestRuleAction';
+import { RuleFilterType } from '@models/RequestRuleCondition';
+import { Button } from '@uikit/Button';
 import { HighlightedSyntaxPre } from '../../HighlightedSyntaxPre';
 import { SwitchFragment } from '../../SwitchFragment';
 import { SwitchWithLabel } from '../../SwitchWithLabel';
@@ -39,6 +40,7 @@ export const RuleFormHeader = (props: RuleFormProps) => {
 	} = props;
 	const onRemove = useRefCallback(_onRemove);
 	const onEnabledChange = useRefCallback(_onEnabledChange);
+	const { t } = useTranslation();
 
 	const selectedFilterTypeOption = useMemo(() => {
 		return RULE_FILTER_TYPE_OPTIONS.find((item) => item.value === data.condition.filterType);
@@ -157,26 +159,21 @@ export const RuleFormHeader = (props: RuleFormProps) => {
 					</SwitchFragment.Case>
 					<SwitchFragment.Case value={true}>
 						<Headline level="1" weight="1">
-							Правило
+							{t('ruleForm.header.title')}
 						</Headline>
 					</SwitchFragment.Case>
 				</SwitchFragment>
 			</Tappable>
 
 			<div className={s.controls}>
-				<SwitchWithLabel
-					checked={data.enabled}
-					onChange={enabledChangeHandler}
-					tooltipOn="Выключить"
-					tooltipOff="Включить"
-				/>
+				<SwitchWithLabel checked={data.enabled} onChange={enabledChangeHandler} />
 				<Button
 					appearance="accent"
 					mode="outline"
 					rounded
 					after={<Icon16CopyOutline />}
 					onClick={duplicateHandler}
-					tooltip="Дублировать"
+					tooltip={t('ruleForm.header.duplicateBtnTooltip')}
 				/>
 				<Button
 					loading={isRemoving}
@@ -185,7 +182,7 @@ export const RuleFormHeader = (props: RuleFormProps) => {
 					mode="primary"
 					rounded
 					onClick={removeHandler}
-					tooltip="Удалить"
+					tooltip={t('ruleForm.header.removeBtnTooltip')}
 				/>
 			</div>
 		</div>

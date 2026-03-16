@@ -1,14 +1,16 @@
+import { FIELD_ERROR } from '@constant/fieldError';
 import { classNames, FormItem, FormLayoutGroup, FormStatus, Spacing } from '@vkontakte/vkui';
 import { type ChangeEvent, type ReactNode, useCallback, useEffect, useMemo, useState } from 'react';
-import { FETCH_TYPE_OPTIONS } from '../../constant/fetchType';
-import { getUniqueId } from '../../lib/getUniqueId';
-import { useRefCallback } from '../../lib/useRefCallback';
-import { FetchType } from '../../models/FetchType';
-import { type ModifyHeaderInfo, ModifyHeaderOperation } from '../../models/ModifyHeaderInfo';
-import { Button } from '../../uikit/Button/Button';
+import { FETCH_TYPE_OPTIONS } from '@constant/fetchType';
+import { getUniqueId } from '@lib/getUniqueId';
+import { useRefCallback } from '@lib/useRefCallback';
+import { FetchType } from '@models/FetchType';
+import { type ModifyHeaderInfo, ModifyHeaderOperation } from '@models/ModifyHeaderInfo';
+import { Button } from '@uikit/Button';
+import { useTranslation } from 'react-i18next';
 import { ModifyHeaderForm } from '../ModifyHeaderForm';
 import s from './HeadersForm.module.css';
-import { Select } from '../../uikit/Select';
+import { Select } from '@uikit/Select';
 
 export type HeadersFormValue = {
 	fetchType: FetchType;
@@ -33,6 +35,7 @@ export const HeadersForm = (props: HeadersFormProps) => {
 	const [value, setValue] = useState(data);
 	const onChange = useRefCallback(_onChange);
 	const onError = useRefCallback(_onError);
+	const { t } = useTranslation();
 
 	const typeChangeHandler = useCallback((_: ChangeEvent<HTMLSelectElement>, value: unknown) => {
 		setValue((prevState) => ({
@@ -76,11 +79,11 @@ export const HeadersForm = (props: HeadersFormProps) => {
 
 	const headersError = useMemo(() => {
 		if (value.headers.length === 0) {
-			return 'Добавьте хотя бы 1 заголовок';
+			return FIELD_ERROR.AT_LEAST_ONE_HEADER;
 		}
 
 		if (new Set(value.headers.map((item) => item.header.toLowerCase())).size !== value.headers.length) {
-			return 'Заголовки должны быть уникальными';
+			return FIELD_ERROR.HEADERS_MUST_BE_UNIQUE;
 		}
 	}, [value.headers]);
 
@@ -95,11 +98,11 @@ export const HeadersForm = (props: HeadersFormProps) => {
 	return (
 		<div className={classNames(className, s.root)}>
 			<FormLayoutGroup mode="horizontal" className={s.top}>
-				<FormItem top="Тип" noPadding>
+				<FormItem top={t('headerForm.fetchTypeLabel')} noPadding>
 					<Select options={FETCH_TYPE_OPTIONS} value={value.fetchType} onChange={typeChangeHandler} />
 				</FormItem>
 				<Button className={s.addButton} size="l" onClick={headerAddHandler}>
-					Добавить заголовок
+					{t('headerForm.addHeaderBtn')}
 				</Button>
 			</FormLayoutGroup>
 			<Spacing size={12} />

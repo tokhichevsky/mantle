@@ -1,20 +1,21 @@
 import { Card, classNames, FormItem, Group, Input, Separator, Spacing } from '@vkontakte/vkui';
 import { type ChangeEvent, type ReactNode, useCallback, useEffect, useMemo, useState } from 'react';
-import { FIELD_ERROR } from '../../constant/fieldError';
-import { DEFAULT_MODIFY_JSON_VALUE } from '../../constant/modifyTransform';
-import { RULE_ACTION_TYPE_OPTIONS } from '../../constant/ruleActionType';
-import { RULE_FILTER_TYPE_OPTIONS } from '../../constant/ruleFilterType';
-import { usePromiseAction } from '../../lib/usePromiseAction';
-import { useRefCallback } from '../../lib/useRefCallback';
-import { FetchType } from '../../models/FetchType';
-import { type InjectingScript, InjectingScriptMode, InjectingScriptOrder } from '../../models/InjectingScript';
-import { type ModifyFetchInfo, ModifyTargetType, ModifyTransformType } from '../../models/ModifyFetch';
-import type { ExtendedRequestRule } from '../../models/RequestRule';
-import { RuleActionType } from '../../models/RequestRuleAction';
-import { RuleFilterType } from '../../models/RequestRuleCondition';
+import { FIELD_ERROR } from '@constant/fieldError';
+import { DEFAULT_MODIFY_JSON_VALUE } from '@constant/modifyTransform';
+import { RULE_ACTION_TYPE_OPTIONS } from '@constant/ruleActionType';
+import { RULE_FILTER_TYPE_OPTIONS } from '@constant/ruleFilterType';
+import { usePromiseAction } from '@lib/usePromiseAction';
+import { useRefCallback } from '@lib/useRefCallback';
+import { FetchType } from '@models/FetchType';
+import { type InjectingScript, InjectingScriptMode, InjectingScriptOrder } from '@models/InjectingScript';
+import { type ModifyFetchInfo, ModifyTargetType, ModifyTransformType } from '@models/ModifyFetch';
+import type { ExtendedRequestRule } from '@models/RequestRule';
+import { RuleActionType } from '@models/RequestRuleAction';
+import { RuleFilterType } from '@models/RequestRuleCondition';
+import { Trans, useTranslation } from 'react-i18next';
 import { alertActions } from '../../store/alert';
 import { snackbarActions } from '../../store/snackbar';
-import { Select } from '../../uikit/Select';
+import { Select } from '@uikit/Select';
 import { HeadersForm, type HeadersFormValue } from '../HeadersForm';
 import { HighlightedInput } from '../HighlightedInput';
 import { InjectScriptForm } from '../InjectScriptForm';
@@ -45,6 +46,7 @@ export const RuleForm = (props: RuleFormProps) => {
 	const [isOpened, setIsOpened] = useState(!!defaultIsOpen);
 	const onChange = useRefCallback(_onChange);
 	const onValidityChange = useRefCallback(_onValidityChange);
+	const { t } = useTranslation();
 
 	const selectedFilterTypeOption = useMemo(() => {
 		return RULE_FILTER_TYPE_OPTIONS.find((item) => item.value === value.condition.filterType);
@@ -290,15 +292,15 @@ export const RuleForm = (props: RuleFormProps) => {
 
 	const removePromiseAction = usePromiseAction(async () => {
 		const answer = await alertActions.open({
-			title: 'Подтвердите удаление',
-			description: `Удалить правило?`,
+			title: t('ruleForm.removeAlert.title'),
+			description: t('ruleForm.removeAlert.description'),
 			confirmMode: 'destructive',
-			confirmButtonText: 'Удалить',
+			confirmButtonText: t('ruleForm.removeAlert.confirmBtn'),
 		});
 
 		if (answer === 'confirm') {
 			onRemove?.(value);
-			snackbarActions.openSuccess(`Правило успешно удалено`);
+			snackbarActions.openSuccess(t('ruleForm.removeAlert.successMessage'));
 		}
 	});
 
@@ -405,13 +407,21 @@ export const RuleForm = (props: RuleFormProps) => {
 			/>
 			{isOpened && (
 				<div>
-					<FormItem top="Тип" status={actionTypeError ? 'error' : 'default'} bottom={actionTypeError}>
+					<FormItem
+						top={t('ruleForm.actionType.label')}
+						status={actionTypeError ? 'error' : 'default'}
+						bottom={actionTypeError}
+					>
 						<Select options={RULE_ACTION_TYPE_OPTIONS} value={value.action.type} onChange={actionTypeSelectHandler} />
 						{!!selectedActionTypeOption?.description && (
 							<Card className={s.fieldHint}>{selectedActionTypeOption.description}</Card>
 						)}
 					</FormItem>
-					<FormItem top="Вид условия" status={filterTypeError ? 'error' : 'default'} bottom={filterTypeError}>
+					<FormItem
+						top={t('ruleForm.filterType.label')}
+						status={filterTypeError ? 'error' : 'default'}
+						bottom={filterTypeError}
+					>
 						<Select
 							options={ruleFilterTypeOptions}
 							value={selectedFilterTypeOption?.value}
@@ -420,7 +430,11 @@ export const RuleForm = (props: RuleFormProps) => {
 						{!!selectedFilterTypeOption?.hint && <Card className={s.fieldHint}>{selectedFilterTypeOption.hint}</Card>}
 					</FormItem>
 					{selectedFilterTypeOption?.value === RuleFilterType.URL && (
-						<FormItem top="URL" status={urlFilterError ? 'error' : 'default'} bottom={urlFilterError}>
+						<FormItem
+							top={t('ruleForm.url.label')}
+							status={urlFilterError ? 'error' : 'default'}
+							bottom={urlFilterError}
+						>
 							<HighlightedInput
 								type="url-pattern"
 								value={value.condition.urlFilter}
@@ -430,7 +444,7 @@ export const RuleForm = (props: RuleFormProps) => {
 					)}
 					{selectedFilterTypeOption?.value === RuleFilterType.REGEX && (
 						<FormItem
-							top="Регулярное выражение"
+							top={t('ruleForm.regex.label')}
 							status={regexFilterError ? 'error' : 'default'}
 							bottom={regexFilterError}
 						>
@@ -443,7 +457,7 @@ export const RuleForm = (props: RuleFormProps) => {
 					{selectedActionTypeOption?.value === RuleActionType.REDIRECT &&
 						selectedFilterTypeOption?.value === RuleFilterType.URL && (
 							<FormItem
-								top="URL переадресации"
+								top={t('ruleForm.redirectUrl.label')}
 								status={redirectUrlError ? 'error' : 'default'}
 								bottom={redirectUrlError}
 							>
@@ -453,7 +467,7 @@ export const RuleForm = (props: RuleFormProps) => {
 					{selectedActionTypeOption?.value === RuleActionType.REDIRECT &&
 						selectedFilterTypeOption?.value === RuleFilterType.REGEX && (
 							<FormItem
-								top="URL переадресации с regex группами"
+								top={t('ruleForm.regexSubstitution.label')}
 								status={regexSubstitutionError ? 'error' : 'default'}
 								bottom={regexSubstitutionError}
 							>
@@ -463,10 +477,7 @@ export const RuleForm = (props: RuleFormProps) => {
 									onChange={regexSubstitutionChangeHandler}
 								/>
 								<Card className={s.fieldHint}>
-									Для вставки соответствующих групп захвата можно использовать экранированные обратной косой чертой
-									цифры (от \1 до \9).
-									<br />
-									\0 относится ко всему совпадающему тексту.
+									<Trans i18nKey="ruleForm.regexSubstitution.hint" components={{ newline: <br /> }} />
 								</Card>
 							</FormItem>
 						)}

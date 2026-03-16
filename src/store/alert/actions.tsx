@@ -1,3 +1,4 @@
+import i18next from 'i18next';
 import type { ReactNode } from 'react';
 import { useAlertStore } from './store';
 
@@ -29,12 +30,12 @@ export const open = (data: OpenAlertData) => {
 				actions: [
 					{
 						mode: data.confirmMode ?? 'default',
-						title: data.confirmButtonText ?? 'Подтверждаю',
+						title: data.confirmButtonText ?? i18next.t('alert.confirmBtn'),
 						action: () => {
 							resolve('confirm');
 						},
 					},
-					{ mode: 'cancel', title: 'Отмена' },
+					{ mode: 'cancel', title: i18next.t('alert.cancelBtn') },
 				],
 			},
 		}));

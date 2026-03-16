@@ -1,28 +1,28 @@
-import { useCallback } from "react";
-import { RequestRuleGroupGuard } from "../models/RequestRuleGroup";
-import { ruleService } from "../services/RuleService";
-import { rulesSelectors, useRulesStore } from "../store/rules";
-import { snackbarActions } from "../store/snackbar";
+import { useCallback } from 'react';
+import { useTranslation } from 'react-i18next';
+import { RequestRuleGroupGuard } from '@models/RequestRuleGroup';
+import { ruleService } from '@services/RuleService';
+import { rulesSelectors, useRulesStore } from '../store/rules';
+import { snackbarActions } from '../store/snackbar';
 
 export const useExportImportRuleGroups = () => {
+	const { t } = useTranslation();
+
 	const exportRuleGroup = useCallback((ruleGroupId: string) => {
-		const ruleGroup = rulesSelectors.getRuleGroupByID(ruleGroupId)(
-			useRulesStore.getState(),
-		);
+		const ruleGroup = rulesSelectors.getRuleGroupByID(ruleGroupId)(useRulesStore.getState());
 
 		if (!ruleGroup) {
 			return;
 		}
 		const ruleGroupName = ruleGroup.name;
-		const element = document.createElement("a");
+		const element = document.createElement('a');
 		element.setAttribute(
-			"href",
-			"data:application/json;charset=utf-8," +
-				encodeURIComponent(JSON.stringify([ruleGroup])),
+			'href',
+			'data:application/json;charset=utf-8,' + encodeURIComponent(JSON.stringify([ruleGroup])),
 		);
-		element.setAttribute("download", `${ruleGroupName}_${ruleGroupId}.json`);
+		element.setAttribute('download', `${ruleGroupName}_${ruleGroupId}.json`);
 
-		element.style.display = "none";
+		element.style.display = 'none';
 		document.body.appendChild(element);
 
 		element.click();
@@ -31,19 +31,16 @@ export const useExportImportRuleGroups = () => {
 	}, []);
 
 	const exportAllRuleGroups = useCallback(() => {
-		const ruleGroups = rulesSelectors.getAllRuleGroups(
-			useRulesStore.getState(),
-		);
+		const ruleGroups = rulesSelectors.getAllRuleGroups(useRulesStore.getState());
 
-		const element = document.createElement("a");
+		const element = document.createElement('a');
 		element.setAttribute(
-			"href",
-			"data:application/json;charset=utf-8," +
-				encodeURIComponent(JSON.stringify(ruleGroups)),
+			'href',
+			'data:application/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(ruleGroups)),
 		);
-		element.setAttribute("download", "rules.json");
+		element.setAttribute('download', 'rules.json');
 
-		element.style.display = "none";
+		element.style.display = 'none';
 		document.body.appendChild(element);
 
 		element.click();
@@ -52,14 +49,14 @@ export const useExportImportRuleGroups = () => {
 	}, []);
 
 	const importRuleGroups = useCallback(() => {
-		const element = document.createElement("input");
-		element.setAttribute("type", "file");
-		element.setAttribute("accept", ".json");
+		const element = document.createElement('input');
+		element.setAttribute('type', 'file');
+		element.setAttribute('accept', '.json');
 
-		element.style.display = "none";
+		element.style.display = 'none';
 		document.body.appendChild(element);
 
-		element.addEventListener("change", async () => {
+		element.addEventListener('change', async () => {
 			const file = element.files?.[0];
 
 			if (!file) {
@@ -70,34 +67,26 @@ export const useExportImportRuleGroups = () => {
 				const fileText = await file.text();
 				const ruleGroups = JSON.parse(fileText);
 
-				if (
-					ruleGroups &&
-					Array.isArray(ruleGroups) &&
-					ruleGroups.every(RequestRuleGroupGuard.is)
-				) {
+				if (ruleGroups && Array.isArray(ruleGroups) && ruleGroups.every(RequestRuleGroupGuard.is)) {
 					await ruleService.pushRuleGroup(
 						...ruleGroups.map((group, index) => ({
 							...group,
 							id: (Date.now() + index).toString(32),
 						})),
 					);
-					snackbarActions.openSuccess(
-						`Загружено ${ruleGroups.length} групп правил`,
-					);
+					snackbarActions.openSuccess(t('importExportSnackbar.successMessage', { count: ruleGroups.length }));
 				} else {
-					snackbarActions.openError(
-						"Не удалось импортировать! Файл в неверном формате",
-					);
+					snackbarActions.openError(t('importExportSnackbar.invalidFileMessage'));
 				}
 			} catch (error) {
-				snackbarActions.openError("Не удалось импортировать! Произошла ошибка");
+				snackbarActions.openError(t('importExportSnackbar.errorMessage'));
 				console.error(error);
 			}
 		});
 		element.click();
 
 		document.body.removeChild(element);
-	}, []);
+	}, [t]);
 
 	return {
 		exportAllRuleGroups,

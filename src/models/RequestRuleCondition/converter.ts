@@ -1,8 +1,9 @@
+import { RuleResourceType } from '../RequestRuleResource';
 import { type RequestRuleCondition, RuleFilterType } from './type';
 
 export const RequestRuleConditionConverter = {
 	toDeclarativeNetRequestRuleCondition(data: RequestRuleCondition): chrome.declarativeNetRequest.RuleCondition {
-		const result = { ...data, filterType: undefined };
+		const result = { ...data, resourceTypes: Object.values(RuleResourceType), filterType: undefined };
 
 		delete result.filterType;
 

@@ -1,15 +1,16 @@
 import { Icon16Cancel, Icon16DownloadOutline, Icon16Pen } from '@vkontakte/icons';
 import { ButtonGroup, Caption, classNames, Group, Title } from '@vkontakte/vkui';
 import { type ChangeEvent, useCallback } from 'react';
-import { SCREEN_PATH } from '../../constant/screenPath';
-import { router } from '../../entries/options/router';
-import { useExportImportRuleGroups } from '../../lib/useExportImportRuleGroups';
-import { usePromiseAction } from '../../lib/usePromiseAction';
-import type { RequestRuleGroup } from '../../models/RequestRuleGroup';
-import { ruleService } from '../../services/RuleService';
+import { SCREEN_PATH } from '@constant/screenPath';
+import { router } from '@/entries/options/router';
+import { useExportImportRuleGroups } from '@lib/useExportImportRuleGroups';
+import { usePromiseAction } from '@lib/usePromiseAction';
+import type { RequestRuleGroup } from '@models/RequestRuleGroup';
+import { ruleService } from '@services/RuleService';
+import { useTranslation } from 'react-i18next';
 import { alertActions } from '../../store/alert';
 import { snackbarActions } from '../../store/snackbar';
-import { Button } from '../../uikit/Button';
+import { Button } from '@uikit/Button';
 import { SwitchWithLabel } from '../SwitchWithLabel';
 import s from './RuleGroupCell.module.css';
 
@@ -20,6 +21,7 @@ export type RuleListCellProps = {
 
 export const RuleGroupCell = (props: RuleListCellProps) => {
 	const { className, data } = props;
+	const { t } = useTranslation();
 
 	const { exportRuleGroup } = useExportImportRuleGroups();
 
@@ -29,15 +31,15 @@ export const RuleGroupCell = (props: RuleListCellProps) => {
 
 	const removePromiseAction = usePromiseAction(async () => {
 		const answer = await alertActions.open({
-			title: 'Подтвердите удаление',
-			description: `Удалить группу правил "${data.name}"?`,
+			title: t('ruleGroupCell.removeAlert.title'),
+			description: t('ruleGroupCell.removeAlert.description', { groupName: data.name }),
 			confirmMode: 'destructive',
-			confirmButtonText: 'Удалить',
+			confirmButtonText: t('ruleGroupCell.removeAlert.confirmBtn'),
 		});
 
 		if (answer === 'confirm') {
 			await ruleService.removeRuleGroup(data.id);
-			snackbarActions.openSuccess(`Группа "${data.name}" успешно удалена`);
+			snackbarActions.openSuccess(t('ruleGroupCell.removeAlert.successMessage', { groupName: data.name }));
 		}
 	});
 
@@ -74,8 +76,6 @@ export const RuleGroupCell = (props: RuleListCellProps) => {
 					checked={data.enabled}
 					className={s.toggler}
 					onChange={enabledRuleListChangeHandler}
-					tooltipOn="Выключить"
-					tooltipOff="Включить"
 				/>
 				<Button
 					mode="outline"
@@ -83,7 +83,7 @@ export const RuleGroupCell = (props: RuleListCellProps) => {
 					rounded
 					after={<Icon16DownloadOutline />}
 					onClick={exportThisRuleGroup}
-					tooltip="Экспортировать"
+					tooltip={t('ruleGroupCell.exportBtnTooltip')}
 				/>
 				<Button
 					appearance="accent"
@@ -91,7 +91,7 @@ export const RuleGroupCell = (props: RuleListCellProps) => {
 					rounded
 					after={<Icon16Pen />}
 					onClick={goToRuleList}
-					tooltip="Редактировать"
+					tooltip={t('ruleGroupCell.editBtnTooltip')}
 				/>
 				<Button
 					appearance="negative"
@@ -100,7 +100,7 @@ export const RuleGroupCell = (props: RuleListCellProps) => {
 					after={<Icon16Cancel />}
 					loading={removePromiseAction.isFetching}
 					onClick={removePromiseAction.make}
-					tooltip="Удалить"
+					tooltip={t('ruleGroupCell.removeBtnTooltip')}
 				/>
 			</ButtonGroup>
 		</Group>

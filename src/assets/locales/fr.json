@@ -1,0 +1,218 @@
+{
+	"fetchType": {
+		"response": "Réponse",
+		"request": "Requête"
+	},
+	"fieldError": {
+		"required": "Champ obligatoire",
+		"atLeastOneHeader": "Ajoutez au moins un en-tête",
+		"headersMustBeUnique": "Les en-têtes doivent être uniques",
+		"invalidURL": "URL invalide",
+		"invalidJSON": "JSON invalide",
+		"invalidValue": "Valeur invalide"
+	},
+	"injectingScript": {
+		"mode": {
+			"script": {
+				"label": "Script",
+				"description": "Script intégré"
+			},
+			"url": {
+				"label": "URL",
+				"description": "URL du script"
+			}
+		},
+		"order": {
+			"async": {
+				"label": "Ordre de chargement (async)",
+				"description": "Celui qui se charge en premier s'exécute en premier"
+			},
+			"defer": {
+				"label": "Ordre dans le document (defer)",
+				"description": "Selon leur position dans le document. S’exécute juste avant DOMContentLoaded"
+			},
+			"sync": {
+				"label": "Synchrone",
+				"description": "Bloque le chargement du HTML jusqu'à l'exécution"
+			}
+		}
+	},
+	"modifyHeader": {
+		"operation": {
+			"append": {
+				"label": "Ajouter",
+				"description": "Ajoute une nouvelle entrée pour l’en-tête spécifié"
+			},
+			"set": {
+				"label": "Définir",
+				"description": "Définit une nouvelle valeur pour l’en-tête spécifié en supprimant tous les en-têtes existants du même nom"
+			},
+			"remove": {
+				"label": "Supprimer",
+				"description": "Supprime toutes les entrées pour l’en-tête spécifié"
+			}
+		}
+	},
+	"modify": {
+		"transformType": {
+			"json": {
+				"label": "Corps (JSON)"
+			},
+			"applyJS": {
+				"label": "Appliquer JS"
+			}
+		}
+	},
+	"actionType": {
+		"redirect": {
+			"label": "Redirection",
+			"description": "Rediriger la requête réseau"
+		},
+		"modify": {
+			"label": "Remplacer",
+			"description": "Remplacer la requête/réponse"
+		},
+		"modifyHeaders": {
+			"label": "Modifier les en-têtes",
+			"description": "Modifier les en-têtes de requête/réponse"
+		},
+		"injectScript": {
+			"label": "Injecter un script",
+			"description": "Injecter un script dans la page"
+		},
+		"block": {
+			"label": "Bloquer",
+			"description": "Bloquer la requête réseau"
+		},
+		"upgradeScheme": {
+			"label": "Mettre à niveau le schéma",
+			"description": "Mettre à niveau le schéma de l’URL vers HTTPS si la requête est HTTP ou FTP"
+		},
+		"allow": {
+			"label": "Ne pas intercepter",
+			"description": "Autoriser la requête réseau. Elle ne sera pas interceptée si une règle d’autorisation correspondante existe"
+		},
+		"allowAllRequests": {
+			"label": "Ne pas intercepter dans la hiérarchie",
+			"description": "Autoriser toutes les requêtes dans la hiérarchie des frames, y compris la requête du frame lui-même"
+		}
+	},
+	"filterType": {
+		"url": {
+			"label": "URL",
+			"hint": "Constructions prises en charge : <newline /><list><listItem>'*' : joker — correspond à n’importe quel nombre de caractères.</listItem><listItem>'|' : ancre gauche/droite — utilisé au début ou à la fin du motif pour indiquer le début/la fin de l’URL.</listItem><listItem>'||' : ancre de domaine — utilisé au début du motif pour indiquer le début du (sous)domaine.</listItem><listItem>'^' : séparateur — correspond à tout caractère sauf lettre, chiffre ou l’un des suivants : _ - . %. Peut aussi correspondre à la fin de l’URL.</listItem></list>"
+		},
+		"regex": {
+			"label": "Expression régulière",
+			"hint": "En savoir plus : <url>Regular expressions - JavaScript | MDN - Mozilla</url>"
+		}
+	},
+	"headerForm": {
+		"addHeaderBtn": "Ajouter un en-tête",
+		"fetchTypeLabel": "Type"
+	},
+	"injectScriptForm": {
+		"urlLabel": "URL",
+		"modeLabel": "Mode",
+		"orderLabel": "Ordre"
+	},
+	"modifyForm": {
+		"statusLabel": "Statut",
+		"methodLabel": "Méthode",
+		"transformTypeLabel": "Transformation",
+		"fetchTypeLabel": "Type"
+	},
+	"modifyHeaderForm": {
+		"headerLabel": "En-tête",
+		"valueLabel": "Valeur",
+		"operationLabel": "Opération"
+	},
+	"ruleForm": {
+		"header": {
+			"removeBtnTooltip": "Supprimer",
+			"duplicateBtnTooltip": "Dupliquer",
+			"title": "Règle"
+		},
+		"regexSubstitution": {
+			"label": "URL de redirection avec groupes regex",
+			"hint": "Les nombres échappés (\\1 à \\9) peuvent être utilisés pour insérer les groupes capturés correspondants. <newline /> \\0 correspond à tout le texte correspondant."
+		},
+		"redirectUrl": {
+			"label": "URL de redirection"
+		},
+		"regex": {
+			"label": "Expression régulière"
+		},
+		"url": {
+			"label": "URL"
+		},
+		"filterType": {
+			"label": "Type de condition"
+		},
+		"actionType": {
+			"label": "Type"
+		},
+		"removeAlert": {
+			"title": "Confirmer la suppression",
+			"description": "Supprimer cette règle ?",
+			"confirmBtn": "Supprimer",
+			"successMessage": "Règle supprimée avec succès"
+		}
+	},
+	"ruleGroupCell": {
+		"removeBtnTooltip": "Supprimer",
+		"editBtnTooltip": "Modifier",
+		"exportBtnTooltip": "Exporter",
+		"removeAlert": {
+			"title": "Confirmer la suppression",
+			"description": "Supprimer le groupe de règles \"{{groupName}}\" ?",
+			"confirmBtn": "Supprimer",
+			"successMessage": "Groupe \"${groupName}\" supprimé avec succès"
+		}
+	},
+	"ruleGroupInfoForm": {
+		"title": "Description du groupe de règles",
+		"name": {
+			"label": "Nom"
+		},
+		"description": {
+			"label": "Description"
+		}
+	},
+	"error404Page": {
+		"title": "Page non trouvée",
+		"text": "Page non trouvée",
+		"backBtn": "Retour à l’accueil"
+	},
+	"optionsPage": {
+		"title": "Paramètres",
+		"notFound": "Aucune règle trouvée",
+		"createBtn": "Créer",
+		"exportBtn": "Exporter",
+		"importBtn": "Importer",
+		"enableSwitch": {
+			"on": "Extension activée",
+			"off": "Extension désactivée"
+		}
+	},
+	"ruleGroupPage": {
+		"enableSwitch": {
+			"on": "Règle activée",
+			"off": "Règle désactivée"
+		},
+		"saveBtn": "Enregistrer",
+		"addBtn": "Ajouter une règle",
+		"saveAlert": {
+			"successMessage": "Groupe de règles enregistré"
+		}
+	},
+	"importExportSnackbar": {
+		"successMessage": "{{count}} groupes de règles chargés",
+		"invalidFileMessage": "Échec de l'importation ! Format de fichier invalide",
+		"errorMessage": "Échec de l'importation ! Une erreur s'est produite"
+	},
+	"alert": {
+		"confirmBtn": "Confirmer",
+		"cancelBtn": "Annuler"
+	}
+}

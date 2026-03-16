@@ -1,17 +1,18 @@
 import { Icon20BracketsSlashOutline, Icon20Chain } from '@vkontakte/icons';
-import { InjectingScriptMode } from '../models/InjectingScript';
+import { Trans } from 'react-i18next';
+import { InjectingScriptMode } from '@models/InjectingScript';
 
 export const INJECTING_SCRIPT_MODE_OPTIONS = [
 	{
-		label: 'Скрипт',
+		label: <Trans i18nKey="injectingScript.mode.script.label" />,
 		value: InjectingScriptMode.CODE,
-		description: 'Встроенный скрипт',
+		description: <Trans i18nKey="injectingScript.mode.script.description" />,
 		before: <Icon20BracketsSlashOutline />,
 	},
 	{
-		label: 'URL',
+		label: <Trans i18nKey="injectingScript.mode.url.label" />,
 		value: InjectingScriptMode.URL,
-		description: 'Ссылка на скрипт',
+		description: <Trans i18nKey="injectingScript.mode.url.description" />,
 		before: <Icon20Chain />,
 	},
 ];

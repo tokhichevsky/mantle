@@ -1,13 +1,15 @@
+import { FIELD_ERROR } from '@constant/fieldError';
 import { classNames, FormItem, FormLayoutGroup, FormStatus, Input, Spacing } from '@vkontakte/vkui';
 import { type ChangeEvent, type ReactNode, useCallback, useEffect, useMemo, useState } from 'react';
-import { INJECTING_SCRIPT_MODE_OPTIONS } from '../../constant/injectingScriptMode';
-import { INJECTING_SCRIPT_ORDER_OPTIONS } from '../../constant/injectingScriptOrder';
-import { useRefCallback } from '../../lib/useRefCallback';
-import { validateURL } from '../../lib/validateURL';
-import { type InjectingScript, InjectingScriptMode, InjectingScriptOrder } from '../../models/InjectingScript';
+import { INJECTING_SCRIPT_MODE_OPTIONS } from '@constant/injectingScriptMode';
+import { INJECTING_SCRIPT_ORDER_OPTIONS } from '@constant/injectingScriptOrder';
+import { useRefCallback } from '@lib/useRefCallback';
+import { validateURL } from '@lib/validateURL';
+import { type InjectingScript, InjectingScriptMode, InjectingScriptOrder } from '@models/InjectingScript';
+import { useTranslation } from 'react-i18next';
 import { CodeEditor } from '../CodeEditor';
 import s from './InjectScriptForm.module.css';
-import { Select } from '../../uikit/Select';
+import { Select } from '@uikit/Select';
 
 type InjectScriptFormProps = {
 	className?: string;
@@ -21,6 +23,7 @@ export const InjectScriptForm = (props: InjectScriptFormProps) => {
 	const [value, setValue] = useState(_value);
 	const onChange = useRefCallback(_onChange);
 	const onError = useRefCallback(_onError);
+	const { t } = useTranslation();
 
 	const codeChangeHandler = useCallback((code: string) => {
 		setValue((prevState) => ({
@@ -56,7 +59,7 @@ export const InjectScriptForm = (props: InjectScriptFormProps) => {
 		}
 
 		if (!value.code) {
-			return 'Обязательно для заполнения';
+			return FIELD_ERROR.REQUIRED;
 		}
 	}, [value.mode, value.code]);
 
@@ -66,11 +69,11 @@ export const InjectScriptForm = (props: InjectScriptFormProps) => {
 		}
 
 		if (!value.url) {
-			return 'Обязательно для заполнения';
+			return FIELD_ERROR.REQUIRED;
 		}
 
 		if (!validateURL(value.url)) {
-			return 'Неправильный URL';
+			return FIELD_ERROR.INVALID_URL;
 		}
 	}, [value.mode, value.url]);
 
@@ -87,16 +90,21 @@ export const InjectScriptForm = (props: InjectScriptFormProps) => {
 	return (
 		<div className={classNames(className, s.root)}>
 			<FormLayoutGroup mode="horizontal" className={s.top}>
-				<FormItem top="Порядок" noPadding>
+				<FormItem top={t('injectScriptForm.orderLabel')} noPadding>
 					<Select options={INJECTING_SCRIPT_ORDER_OPTIONS} value={value.order} onChange={orderChangeHandler} />
 				</FormItem>
-				<FormItem top="Режим" noPadding>
+				<FormItem top={t('injectScriptForm.modeLabel')} noPadding>
 					<Select options={INJECTING_SCRIPT_MODE_OPTIONS} value={value.mode} onChange={modeChangeHandler} />
 				</FormItem>
 			</FormLayoutGroup>
 			<Spacing size={12} />
 			{value.mode === InjectingScriptMode.URL && (
-				<FormItem top="URL" status={urlError ? 'error' : 'default'} bottom={urlError} noPadding>
+				<FormItem
+					top={t('injectScriptForm.urlLabel')}
+					status={urlError ? 'error' : 'default'}
+					bottom={urlError}
+					noPadding
+				>
 					<Input type="url" value={value.url} onChange={urlChangeHandler} />
 				</FormItem>
 			)}

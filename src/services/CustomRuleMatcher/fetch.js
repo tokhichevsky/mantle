@@ -142,8 +142,8 @@ window.fetch = function (...args) {
 	);
 
 	if (isModified) {
-		window._mantle_helpers_.logModify('Изменен запрос', requestInfo.url, requestInfo.method);
-		window._mantle_helpers_.logModify('Новый запрос', request.url, request.method);
+		window._mantle_helpers_.logModify('Request has been changed', requestInfo.url, requestInfo.method);
+		window._mantle_helpers_.logModify('New request', request.url, request.method);
 	}
 
 	return window.originalFetch.call(this, request).then(async (response) => {
@@ -155,7 +155,7 @@ window.fetch = function (...args) {
 		);
 
 		if (isModified) {
-			window._mantle_helpers_.logModify('Изменен ответ', request.url, request.method);
+			window._mantle_helpers_.logModify('Response has been changed', request.url, request.method);
 		}
 
 		return newResponse;

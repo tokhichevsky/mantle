@@ -1,0 +1,218 @@
+{
+	"fetchType": {
+		"response": "Ответ",
+		"request": "Запрос"
+	},
+	"fieldError": {
+		"required": "Обязательно для\u00A0заполнения",
+		"atLeastOneHeader": "Добавьте хотя бы 1 заголовок",
+		"headersMustBeUnique": "Заголовки должны быть уникальными",
+		"invalidURL": "Неправильный URL",
+		"invalidJSON": "Неправильный JSON",
+		"invalidValue": "Неправильное значение"
+	},
+	"injectingScript": {
+		"mode": {
+			"script": {
+				"label": "Скрипт",
+				"description": "Встроенный скрипт"
+			},
+			"url": {
+				"label": "URL",
+				"description": "Ссылка на скрипт"
+			}
+		},
+		"order": {
+			"async": {
+				"label": "Порядок загрузки (async)",
+				"description": "Кто загрузится первым, тот и сработает"
+			},
+			"defer": {
+				"label": "Порядок документа (defer)",
+				"description": "Как расположены в документе. Выполняется непосредственно перед DOMContentLoaded"
+			},
+			"sync": {
+				"label": "Синхронный",
+				"description": "Блокирует загрузку HTML до выполнения"
+			}
+		}
+	},
+	"modifyHeader": {
+		"operation": {
+			"append": {
+				"label": "Добавить",
+				"description": "Добавляет новую запись для указанного заголовка"
+			},
+			"set": {
+				"label": "Изменить",
+				"description": "Устанавливает новое значение для указанного заголовка, удаляя все существующие заголовки с тем же именем"
+			},
+			"remove": {
+				"label": "Удалить",
+				"description": "Удаляет все записи для указанного заголовка"
+			}
+		}
+	},
+	"modify": {
+		"transformType": {
+			"json": {
+				"label": "Тело (JSON)"
+			},
+			"applyJS": {
+				"label": "Применить JS"
+			}
+		}
+	},
+	"actionType": {
+		"redirect": {
+			"label": "Переадресация",
+			"description": "Переадресовать сетевой запрос"
+		},
+		"modify": {
+			"label": "Подмена",
+			"description": "Подменить запрос/ответ"
+		},
+		"modifyHeaders": {
+			"label": "Изменение заголовков",
+			"description": "Изменить заголовки запроса/ответа"
+		},
+		"injectScript": {
+			"label": "Внедрение скрипта",
+			"description": "Встроить скрипт на страницу"
+		},
+		"block": {
+			"label": "Блокировка",
+			"description": "Заблокировать сетевой запрос"
+		},
+		"upgradeScheme": {
+			"label": "Апгрейд схемы",
+			"description": "Обновить схему URL сетевого запроса до https, если запрос — http или ftp"
+		},
+		"allow": {
+			"label": "Не перехватывать",
+			"description": "Разрешить сетевой запрос. Запрос не будет перехвачен, если есть соответствующее разрешающее правило"
+		},
+		"allowAllRequests": {
+			"label": "Не перехватывать в иерархии",
+			"description": "Разрешить все запросы в иерархии фрейма, включая сам запрос фрейма"
+		}
+	},
+	"filterType": {
+		"url": {
+			"label": "URL",
+			"hint": "Поддерживаемые конструкции: <newline /><list><listItem>'*': Подстановочный знак: соответствует любому количеству символов.</listItem><listItem>'|': Левый/правый якорь: при использовании в любом из концов шаблона указывает начало/конец URL соответственно.</listItem><listItem>'||': Якорь доменного имени: при использовании в начале шаблона указывает начало (под)домена URL-адреса.</listItem><listItem>'^': Символ-разделитель: соответствует всему, кроме буквы, цифры или одного из следующих символов: _ - . %.Также может соответствовать концу URL-адреса.</listItem></list>"
+		},
+		"regex": {
+			"label": "Регулярное выражение",
+			"hint": "Подробнее: <url>Regular expressions - JavaScript | MDN - Mozilla</url>"
+		}
+	},
+	"headerForm": {
+		"addHeaderBtn": "Добавить заголовок",
+		"fetchTypeLabel": "Тип"
+	},
+	"injectScriptForm": {
+		"urlLabel": "URL",
+		"modeLabel": "Режим",
+		"orderLabel": "Порядок"
+	},
+	"modifyForm": {
+		"statusLabel": "Статус",
+		"methodLabel": "Метод",
+		"transformTypeLabel": "Способ",
+		"fetchTypeLabel": "Тип"
+	},
+	"modifyHeaderForm": {
+		"headerLabel": "Заголовок",
+		"valueLabel": "Значение",
+		"operationLabel": "Операция"
+	},
+	"ruleForm": {
+		"header": {
+			"removeBtnTooltip": "Удалить",
+			"duplicateBtnTooltip": "Дублировать",
+			"title": "Правило"
+		},
+		"regexSubstitution": {
+			"label": "URL переадресации с regex группами",
+			"hint": "Для вставки соответствующих групп захвата можно использовать экранированные обратной косой чертой цифры (от \\1 до \\9). <newline /> \\0 относится ко всему совпадающему тексту."
+		},
+		"redirectUrl": {
+			"label": "URL переадресации"
+		},
+		"regex": {
+			"label": "Регулярное выражение"
+		},
+		"url": {
+			"label": "URL"
+		},
+		"filterType": {
+			"label": "Вид условия"
+		},
+		"actionType": {
+			"label": "Тип"
+		},
+		"removeAlert": {
+			"title": "Подтвердите удаление",
+			"description": "Удалить правило?",
+			"confirmBtn": "Удалить",
+			"successMessage": "Правило успешно удалено"
+		}
+	},
+	"ruleGroupCell": {
+		"removeBtnTooltip": "Удалить",
+		"editBtnTooltip": "Редактировать",
+		"exportBtnTooltip": "Экспортировать",
+		"removeAlert": {
+			"title": "Подтвердите удаление",
+			"description": "Удалить группу правил \"{{groupName}}\"?",
+			"confirmBtn": "Удалить",
+			"successMessage": "Группа \"${groupName}\" успешно удалена"
+		}
+	},
+	"ruleGroupInfoForm": {
+		"title": "Описание группы правил",
+		"name": {
+			"label": "Название"
+		},
+		"description": {
+			"label": "Описание"
+		}
+	},
+	"error404Page": {
+		"title": "Страница не найдена",
+		"text": "Страница не найдена",
+		"backBtn": "Вернуться на главную"
+	},
+	"optionsPage": {
+		"title": "Настройки",
+		"notFound": "Правила не найдены",
+		"createBtn": "Создать",
+		"exportBtn": "Экспортировать",
+		"importBtn": "Импортировать",
+		"enableSwitch": {
+			"on": "Расширение включено",
+			"off": "Расширение выключено"
+		}
+	},
+	"ruleGroupPage": {
+		"enableSwitch": {
+			"on": "Правило включено",
+			"off": "Правило выключено"
+		},
+		"saveBtn": "Сохранить",
+		"addBtn": "Добавить правило",
+		"saveAlert": {
+			"successMessage": "Группа правил сохранена"
+		}
+	},
+	"importExportSnackbar": {
+		"successMessage": "Загружено {{count}} групп правил",
+		"invalidFileMessage": "Не удалось импортировать! Файл в неверном формате",
+		"errorMessage": "Не удалось импортировать! Произошла ошибка"
+	},
+	"alert": {
+		"confirmBtn": "Подтверждаю",
+		"cancelBtn": "Отмена"
+	}
+}

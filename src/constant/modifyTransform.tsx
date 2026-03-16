@@ -1,5 +1,6 @@
 import { Icon20ArticleBoxOutline, Icon20BracketsSlashOutline } from '@vkontakte/icons';
-import { ModifyTransformType } from '../models/ModifyFetch';
+import { Trans } from 'react-i18next';
+import { ModifyTransformType } from '@models/ModifyFetch';
 
 export const DEFAULT_MODIFY_RESPONSE_FETCH_APPLY_JAVASCRIPT_VALUE = `function (params) {
 	const {
@@ -25,6 +26,14 @@ export const DEFAULT_MODIFY_REQUEST_FETCH_APPLY_JAVASCRIPT_VALUE = `function (pa
 export const DEFAULT_MODIFY_JSON_VALUE = `{}`;
 
 export const MODIFY_TRANSFORM_TYPE_OPTIONS = [
-	{ label: 'Изменить тело (JSON)', value: ModifyTransformType.JSON, before: <Icon20ArticleBoxOutline /> },
-	{ label: 'Применить JS', value: ModifyTransformType.APPLY_JAVASCRIPT, before: <Icon20BracketsSlashOutline /> },
+	{
+		label: <Trans i18nKey="modify.transformType.json.label" />,
+		value: ModifyTransformType.JSON,
+		before: <Icon20ArticleBoxOutline />,
+	},
+	{
+		label: <Trans i18nKey="modify.transformType.applyJS.label" />,
+		value: ModifyTransformType.APPLY_JAVASCRIPT,
+		before: <Icon20BracketsSlashOutline />,
+	},
 ];
