@@ -1,38 +1,41 @@
-# ![Logo](/public/icons/favicon-24.svg) Mantle
+# ![Logo](/public/icons/favicon-github.svg) Mantle
 
-**Умный менеджер перенаправлений для браузера**  
+[На русском](README_RU.md)
 
-*Переписывайте URL-адреса на лету, подменяйте статику и управляйте запросами с невероятной гибкостью*
+**Smart Redirect Manager for Browsers**
 
+*Rewrite URLs on the fly, replace static assets, and control requests with incredible flexibility.*
 
-## ✨ Возможности
+## ✨ Features
 
-- **Подмена статики** - заменяйте CSS, JS, изображения на лету
-- **Регулярные выражения** - мощные паттерны для точного перехвата URL
-- **Подстановочные знаки** - простые wildcard-правила для быстрой настройки
-- **Групповые правила** - организуйте правила в логические группы
+* **Static asset replacement** — swap CSS, JS, and images on the fly
+* **Regular expressions** — powerful patterns for precise URL interception
+* **Wildcards** — simple wildcard rules for quick setup
+* **Rule groups** — organize rules into logical groups
 
-## 🚀 Быстрый старт
+## 🚀 Quick Start
 
-### Установка
+### Installation
 
-1. **Сборка**
+1. **Build**
+
    ```bash
    npm run build:chrome
    ```
-2. **Установка в браузер**
 
-   **Chrome**: Откройте chrome://extensions/, включите "Режим разработчика", нажмите "Загрузить распакованное расширение" и выберите папку dist
+2. **Install in the browser**
 
-## 🌐 Поддерживаемые браузеры
-| Браузер | Версия | Manifest | Статус             |
-|---------|--------|----------|--------------------|
-| Chrome  | 88+    | V3       | ✅ Полная поддержка |
-| Firefox | 91+    | V2       | 🟨 В разработке    |
-| Edge    | 88+    | V3       | ✅ Полная поддержка |
-| Opera   | 74+    | V3       | ✅ Полная поддержка |
+   **Chrome**: Open `chrome://extensions/`, enable **Developer Mode**, click **Load unpacked**, and select the `dist` folder.
 
+## 🌐 Supported Browsers
 
-## ℹ️ Полезные группы
+| Browser | Version | Manifest | Status            |
+| ------- | ------- | -------- | ----------------- |
+| Chrome  | 88+     | V3       | ✅ Full support    |
+| Firefox | 91+     | V2       | 🟨 In development |
+| Edge    | 88+     | V3       | ✅ Full support    |
+| Opera   | 74+     | V3       | ✅ Full support    |
 
-1. **Обход CSP** [Конфигурация](examples/Bypassing-CSP.json)
+## ℹ️ Useful Groups
+
+1. **CSP Bypass** — [Configuration](examples/Bypassing-CSP.json)
