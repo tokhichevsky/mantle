@@ -1,6 +1,3 @@
-type OnUpdatedInfo = chrome.tabs.OnUpdatedInfo;
-type Tab = chrome.tabs.Tab;
-
 type ScriptParams = {
 	code?: string;
 	url?: string;
@@ -10,6 +7,7 @@ type ScriptParams = {
 
 type ExecuteParams = {
 	tabId: number;
+	frameId?: number;
 	includeFrames?: boolean;
 	filterUrlRegex?: string;
 };
@@ -18,13 +16,13 @@ export class ScriptExecutor {
 	unsubscribes: VoidFunction[] = [];
 
 	async executeScript(params: ScriptParams & ExecuteParams) {
-		const { tabId, includeFrames, code = '', url = '', defer, async, filterUrlRegex = '' } = params;
+		const { tabId, includeFrames, code = '', url = '', defer, async, filterUrlRegex = '', frameId } = params;
 
 		try {
 			await chrome.scripting.executeScript({
 				target: {
 					tabId: tabId,
-					allFrames: includeFrames,
+					...(frameId && !includeFrames ? { frameIds: [frameId] } : { allFrames: includeFrames }),
 				},
 				func: (code, url, defer, async, filterUrlRegex) => {
 					const locationUrl = document.location.href;
@@ -64,25 +62,30 @@ export class ScriptExecutor {
 		}
 	}
 
+	createCommitedListener(params: ScriptParams & Partial<ExecuteParams>) {
+		const listener = (details: chrome.webNavigation.WebNavigationTransitionCallbackDetails) => {
+			if (details.url?.startsWith('http')) {
+				return this.executeScript({ ...params, tabId: details.tabId, frameId: details.frameId });
+			}
+		};
+
+		chrome.webNavigation.onCommitted.addListener(listener);
+
+		this.unsubscribes.push(() => chrome.webNavigation.onCommitted.removeListener(listener));
+	}
+
 	async executeEverywhere(params: ScriptParams) {
 		const tabs = await chrome.tabs.query({});
 
 		for (const tab of tabs) {
 			if (!tab.url?.startsWith('http')) continue;
 			if (tab.id == null) continue;
+			if (tab.id === -1) continue;
 
 			await this.executeScript({ ...params, tabId: tab.id, includeFrames: true });
 		}
 
-		const listener = (tabId: number, changeInfo: OnUpdatedInfo, tab: Tab) => {
-			if (changeInfo.status === 'complete' && tab.url?.startsWith('http')) {
-				return this.executeScript({ ...params, tabId, includeFrames: true });
-			}
-		};
-
-		chrome.tabs.onUpdated.addListener(listener);
-
-		this.unsubscribes.push(() => chrome.tabs.onUpdated.removeListener(listener));
+		this.createCommitedListener(params);
 	}
 
 	async executeByUrl(filterUrlRegex: string, params: ScriptParams) {
@@ -91,19 +94,12 @@ export class ScriptExecutor {
 		for (const tab of tabs) {
 			if (!tab.url?.startsWith('http')) continue;
 			if (tab.id == null) continue;
+			if (tab.id === -1) continue;
 
 			await this.executeScript({ ...params, tabId: tab.id, includeFrames: true, filterUrlRegex });
 		}
 
-		const listener = (tabId: number, changeInfo: OnUpdatedInfo, tab: Tab) => {
-			if (changeInfo.status === 'complete' && tab.url?.startsWith('http')) {
-				return this.executeScript({ ...params, tabId, includeFrames: true });
-			}
-		};
-
-		chrome.tabs.onUpdated.addListener(listener);
-
-		this.unsubscribes.push(() => chrome.tabs.onUpdated.removeListener(listener));
+		this.createCommitedListener(params);
 	}
 
 	reset() {

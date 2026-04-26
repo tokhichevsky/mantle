@@ -6,7 +6,7 @@ if (!window._mantle_helpers_) {
 
 window._mantle_helpers_.logModify = (actionMessage, url, method, extra = '') => {
 	const styles = {
-		prefix: 'background: #0077FF; color: white; font-weight: bold; padding: 2px 6px; border-radius: 3px;',
+		prefix: 'background: black; color: white; font-weight: bold; padding: 2px 6px; border-radius: 3px;',
 		url: 'color: #2196F3; font-weight: bold;',
 		method: 'color: #FF9800; font-weight: bold;',
 		text: 'color: inherit;',
@@ -140,6 +140,7 @@ window.fetch = function (...args) {
 		requestInfo.url,
 		requestInfo.request,
 	);
+	const requestClone = request.clone();
 
 	if (isModified) {
 		window._mantle_helpers_.logModify('Request has been changed', requestInfo.url, requestInfo.method);
@@ -148,9 +149,9 @@ window.fetch = function (...args) {
 
 	return window.originalFetch.call(this, request).then(async (response) => {
 		const { response: newResponse, isModified } = window._mantle_helpers_.modifyResponse(
-			request.method,
-			request.url,
-			request,
+			requestClone.method,
+			requestClone.url,
+			requestClone,
 			response,
 		);
 
